@@ -58,6 +58,11 @@ app.post('/api/saved-jokes', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+const path = require('path');
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
