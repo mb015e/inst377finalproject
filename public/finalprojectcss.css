@@ -2,11 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}
-
-h1, h2, h3, .main-nav a, .badge, .safety-badge, .button-82-front {
-  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', 'Trebuchet MS', sans-serif;
 }
 
 body {
@@ -21,7 +17,7 @@ header {
 }
 
 header h1 {
-  font-size: 2.6rem;
+  font-size: 2.7rem;
   color: #8338EC;
 }
 
@@ -48,7 +44,7 @@ h2 {
 .main-nav a {
   text-decoration: none;
   color: #8338EC;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.45rem 1.1rem;
   border-radius: 10px;
   border: 3px solid #8338EC;
@@ -79,10 +75,6 @@ main {
   box-shadow: 0 6px 16px rgba(131, 56, 236, 0.1);
 }
 
-main .card:nth-of-type(1) {
-  border-color: #8338EC;
-}
-
 main .card:nth-of-type(2) {
   border-color: #FFBE0B;
 }
@@ -95,30 +87,40 @@ main .card:nth-of-type(4) {
   border-color: #3A86FF;
 }
 
-main .card:nth-of-type(5) {
-  border-color: #FB5607;
+.blue-box {
+  border-color: #3A86FF !important;
 }
 
-.audience-grid {
+.blue-box h2 {
+  color: #3A86FF;
+}
+
+.home-cta {
+  margin-top: 1.25rem;
+}
+
+.home-links-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.25rem;
-  margin: 1.25rem 0 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
 }
 
-.audience-option {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+.inline-link-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  background: #3A86FF;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
 }
 
-.audience-desc {
-  font-size: 0.88rem;
-  color: #475569;
-  line-height: 1.35;
+.inline-link-btn:hover {
+  opacity: 0.9;
 }
 
-/* Button 82 Pushable Style */
+/* Button 82 Pushable (used for Browse Jokes on Home) */
 .button-82-pushable {
   position: relative;
   border: none;
@@ -130,7 +132,6 @@ main .card:nth-of-type(5) {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
-  width: 100%;
 }
 
 .button-82-shadow {
@@ -141,7 +142,6 @@ main .card:nth-of-type(5) {
   height: 100%;
   border-radius: 12px;
   background: hsl(0deg 0% 0% / 0.25);
-  will-change: transform;
   transform: translateY(2px);
   transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
 }
@@ -153,32 +153,24 @@ main .card:nth-of-type(5) {
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  background: linear-gradient(
-    to left,
-    hsl(340deg 100% 16%) 0%,
-    hsl(340deg 100% 32%) 8%,
-    hsl(340deg 100% 32%) 92%,
-    hsl(340deg 100% 16%) 100%
-  );
+  background: linear-gradient(to left, #4a148c 0%, #6a1b9a 8%, #6a1b9a 92%, #4a148c 100%);
 }
 
 .button-82-front {
   display: block;
   position: relative;
-  padding: 12px 20px;
+  padding: 12px 32px;
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: white;
-  background: #FF006E;
-  will-change: transform;
+  color: #FFBE0B;
+  background: #8338EC;
   transform: translateY(-4px);
   transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
 }
 
 .button-82-pushable:hover {
   filter: brightness(110%);
-  -webkit-filter: brightness(110%);
 }
 
 .button-82-pushable:hover .button-82-front {
@@ -191,50 +183,76 @@ main .card:nth-of-type(5) {
   transition: transform 34ms;
 }
 
-.button-82-pushable:hover .button-82-shadow {
-  transform: translateY(4px);
-  transition: transform 250ms cubic-bezier(.3, .7, .4, 1.5);
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
 }
 
-.button-82-pushable:active .button-82-shadow {
-  transform: translateY(1px);
-  transition: transform 34ms;
+.audience-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.button-82-pushable:focus:not(:focus-visible) {
-  outline: none;
+.audience-desc {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.35;
+  padding: 0 10px;
 }
 
-.teachers-btn .button-82-front {
-  background: #FFBE0B;
-  color: #1e293b;
-}
-.teachers-btn .button-82-edge {
-  background: linear-gradient(to left, #8f6900 0%, #c49200 8%, #c49200 92%, #8f6900 100%);
-}
-
-.party-btn .button-82-front {
-  background: #FB5607;
-  color: #ffffff;
-}
-.party-btn .button-82-edge {
-  background: linear-gradient(to left, #7d2a00 0%, #b83d00 8%, #b83d00 92%, #7d2a00 100%);
-}
-
-.leaders-btn .button-82-front {
-  background: #3A86FF;
-  color: #ffffff;
-}
-.leaders-btn .button-82-edge {
-  background: linear-gradient(to left, #103f8a 0%, #1d5ec4 8%, #1d5ec4 92%, #103f8a 100%);
+/* Button 87 (used for Audience Buttons on Jokes page) */
+.button-87 {
+  margin: 10px;
+  padding: 15px 30px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;
+  border-radius: 10px;
+  display: block;
+  border: 0px;
+  font-weight: 700;
+  box-shadow: 0px 0px 14px -7px #f09819;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
 
-.daycare-btn .button-82-front {
-  background: #FF006E;
-  color: #ffffff;
+.button-87:hover {
+  background-position: right center;
+  color: #fff;
+  text-decoration: none;
 }
-.daycare-btn .button-82-edge {
-  background: linear-gradient(to left, #800037 0%, #b5004e 8%, #b5004e 92%, #800037 100%);
+
+.button-87:active {
+  transform: scale(0.95);
+}
+
+.teachers-btn {
+  background-image: linear-gradient(45deg, #FFBE0B 0%, #FB5607 51%, #FFBE0B 100%);
+}
+
+.party-btn {
+  background-image: linear-gradient(45deg, #FB5607 0%, #FF006E 51%, #FB5607 100%);
+}
+
+.leaders-btn {
+  background-image: linear-gradient(45deg, #3A86FF 0%, #8338EC 51%, #3A86FF 100%);
+}
+
+.daycare-btn {
+  background-image: linear-gradient(45deg, #FF006E 0%, #8338EC 51%, #FF006E 100%);
+}
+
+.chart-wrap {
+  margin-top: 1rem;
+  height: 320px;
+  position: relative;
 }
 
 .vault-header {
@@ -260,11 +278,10 @@ select {
   gap: 1.25rem;
 }
 
-/* 3D Flip Card Styles */
 .flip-card {
   background: transparent;
   perspective: 1000px;
-  min-height: 225px;
+  min-height: 230px;
   cursor: pointer;
 }
 
@@ -272,7 +289,7 @@ select {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 225px;
+  min-height: 230px;
   transition: transform 0.55s;
   transform-style: preserve-3d;
 }
@@ -307,32 +324,38 @@ select {
   transform: rotateY(180deg);
 }
 
+.card-center-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 0;
+  font-size: 1.02rem;
+}
+
 .card-badges {
   display: flex;
   gap: 0.4rem;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.25rem;
 }
 
 .badge {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   background: #8338EC;
   color: #ffffff;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }
 
-.flip-card-back .badge {
-  background: #FFBE0B;
-  color: #1e293b;
-}
-
 .safety-badge {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   background: #dcfce7;
   color: #166534;
   padding: 0.2rem 0.6rem;
@@ -343,12 +366,14 @@ select {
   font-size: 0.8rem;
   color: #64748b;
   font-style: italic;
+  text-align: center;
 }
 
 .card-actions {
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -357,7 +382,7 @@ select {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.4rem 0.8rem;
   font-size: 0.84rem;
 }
