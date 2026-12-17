@@ -440,6 +440,11 @@ select {
   cursor: pointer;
 }
 
+.kinda-safe-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .flagged-badge {
   background: #ffe4e6;
   color: #be123c;
