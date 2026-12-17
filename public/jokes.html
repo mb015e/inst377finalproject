@@ -17,26 +17,45 @@
   </header>
 
   <main>
-    <!-- Fetch Jokes from JokeAPI -->
+
     <section class="card">
       <h2>Browse Jokes by Audience</h2>
       <p class="muted">Pick a category below to load safe mode jokes. Click any card to flip it and reveal the punchline.</p>
-      <div class="category-grid">
-        <div class="cat-option">
-          <button class="cat-btn cat-teachers" data-category="Pun" data-audience="Teachers">Teachers (Pun)</button>
-          <p class="cat-desc">Clean wordplay and clever puns that work well in classrooms.</p>
+      <div class="audience-grid">
+        <div class="audience-option">
+          <button class="button-82-pushable audience-btn teachers-btn" role="button" data-category="Pun" data-audience="Teachers">
+            <span class="button-82-shadow"></span>
+            <span class="button-82-edge"></span>
+            <span class="button-82-front text">Teachers (Pun)</span>
+          </button>
+          <p class="audience-desc">Clean wordplay and clever puns that work well in classrooms.</p>
         </div>
-        <div class="cat-option">
-          <button class="cat-btn cat-party" data-category="Misc" data-audience="Party Hosts">Party Hosts (Misc)</button>
-          <p class="cat-desc">General lighthearted icebreakers for mixed groups and events.</p>
+
+        <div class="audience-option">
+          <button class="button-82-pushable audience-btn party-btn" role="button" data-category="Misc" data-audience="Party Hosts">
+            <span class="button-82-shadow"></span>
+            <span class="button-82-edge"></span>
+            <span class="button-82-front text">Party Hosts (Misc)</span>
+          </button>
+          <p class="audience-desc">General lighthearted icebreakers for mixed groups and events.</p>
         </div>
-        <div class="cat-option">
-          <button class="cat-btn cat-leaders" data-category="Programming" data-audience="Team Leaders">Team Leaders (Programming)</button>
-          <p class="cat-desc">Work friendly tech humor for meetings and team standups.</p>
+
+        <div class="audience-option">
+          <button class="button-82-pushable audience-btn leaders-btn" role="button" data-category="Programming" data-audience="Team Leaders">
+            <span class="button-82-shadow"></span>
+            <span class="button-82-edge"></span>
+            <span class="button-82-front text">Team Leaders (Programming)</span>
+          </button>
+          <p class="audience-desc">Work friendly tech humor for meetings and team standups.</p>
         </div>
-        <div class="cat-option">
-          <button class="cat-btn cat-daycare" data-category="Christmas" data-audience="Daycare Workers">Daycare Workers (Christmas)</button>
-          <p class="cat-desc">Simple, silly seasonal jokes safe for younger kids.</p>
+
+        <div class="audience-option">
+          <button class="button-82-pushable audience-btn daycare-btn" role="button" data-category="Christmas" data-audience="Daycare Workers">
+            <span class="button-82-shadow"></span>
+            <span class="button-82-edge"></span>
+            <span class="button-82-front text">Daycare Workers (Christmas)</span>
+          </button>
+          <p class="audience-desc">Simple, silly seasonal jokes safe for younger kids.</p>
         </div>
       </div>
 
@@ -45,7 +64,6 @@
       </div>
     </section>
 
-    <!-- Saved Vault from Supabase -->
     <section class="card">
       <div class="vault-header">
         <h2>My Saved Vault</h2>
