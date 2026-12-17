@@ -13,7 +13,6 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-// 1. External API endpoint: Fetch jokes from JokeAPI
 app.get('/api/jokes', async (req, res) => {
   try {
     const category = req.query.category || 'Any';
@@ -27,7 +26,6 @@ app.get('/api/jokes', async (req, res) => {
   }
 });
 
-// 2. Read from Supabase: Get saved jokes
 app.get('/api/saved-jokes', async (req, res) => {
   try {
     const audience = req.query.audience;
@@ -43,7 +41,6 @@ app.get('/api/saved-jokes', async (req, res) => {
   }
 });
 
-// 3. Write to Supabase: Save a joke to a folder
 app.post('/api/saved-jokes', async (req, res) => {
   try {
     const { joke_text, best_audience, rating } = req.body;
