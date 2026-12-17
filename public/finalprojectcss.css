@@ -41,7 +41,6 @@ h2 {
   flex-wrap: wrap;
 }
 
-/* Button 87 (used for Nav buttons) */
 .button-87 {
   margin: 6px;
   padding: 12px 26px;
@@ -110,10 +109,6 @@ main .card:nth-of-type(4) {
   border-color: #3A86FF !important;
 }
 
-.blue-box h2 {
-  color: #3A86FF;
-}
-
 .purple-heading {
   color: #8338EC !important;
 }
@@ -163,7 +158,6 @@ main .card:nth-of-type(4) {
   line-height: 1.35;
 }
 
-/* Button 82 Pushable (used for Joke Category buttons) */
 .button-82-pushable {
   position: relative;
   border: none;
@@ -250,7 +244,6 @@ main .card:nth-of-type(4) {
   outline: none;
 }
 
-/* Color variations for each audience button */
 .teachers-btn .button-82-front {
   background: #FFBE0B;
   color: #1e293b;
@@ -442,6 +435,10 @@ select {
   gap: 0.75rem;
 }
 
+.flagged-badge {
+  background: #ffe4e6;
+  color: #be123c;
+}
 .info-list {
   margin-top: 0.75rem;
   padding-left: 1.5rem;
