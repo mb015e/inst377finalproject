@@ -48,13 +48,11 @@ async function loadJokes(category, audience) {
         </div>
       `;
 
-      // Flip card on click (ignore button clicks inside the card)
       card.addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         card.classList.toggle('flipped');
       });
 
-      // Upvote counter
       const upvoteBtn = card.querySelector('.upvote-btn');
       upvoteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -62,7 +60,6 @@ async function loadJokes(category, audience) {
         countSpan.textContent = Number(countSpan.textContent) + 1;
       });
 
-      // Save to Supabase
       card.querySelector('.save-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         saveJoke(fullText, joke.category, audience, safetyLabel);
@@ -134,7 +131,7 @@ async function loadSavedJokes(audience = 'All') {
 }
 
 // Button listeners
-document.querySelectorAll('.cat-btn').forEach((btn) => {
+document.querySelectorAll('.audience-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     loadJokes(btn.dataset.category, btn.dataset.audience);
   });
@@ -144,7 +141,5 @@ if (audienceFilter) {
   audienceFilter.addEventListener('change', () => {
     loadSavedJokes(audienceFilter.value);
   });
-  loadSavedJokes();
-}
   loadSavedJokes();
 }
