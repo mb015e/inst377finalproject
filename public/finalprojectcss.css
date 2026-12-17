@@ -435,6 +435,11 @@ select {
   gap: 0.75rem;
 }
 
+.safety-toggle {
+  border: none;
+  cursor: pointer;
+}
+
 .flagged-badge {
   background: #ffe4e6;
   color: #be123c;
