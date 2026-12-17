@@ -435,20 +435,6 @@ select {
   gap: 0.75rem;
 }
 
-.safety-toggle {
-  border: none;
-  cursor: pointer;
-}
-
-.kinda-safe-badge {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.flagged-badge {
-  background: #ffe4e6;
-  color: #be123c;
-}
 .info-list {
   margin-top: 0.75rem;
   padding-left: 1.5rem;
