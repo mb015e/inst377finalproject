@@ -3,6 +3,7 @@ const savedContainer = document.getElementById('saved-jokes-container');
 const audienceFilter = document.getElementById('audience-filter');
 
 async function loadJokes(category, audience) {
+  if (!jokesContainer) return;
   jokesContainer.innerHTML = '<p class="muted">Jokes incoming...</p>';
   try {
     const res = await fetch(`/api/jokes?category=${encodeURIComponent(category)}`);
@@ -12,7 +13,7 @@ async function loadJokes(category, audience) {
     jokesContainer.innerHTML = '';
     list.forEach((joke) => {
       const text = joke.type === 'twopart'
-        ? `${joke.setup} — ${joke.delivery}`
+        ? `${joke.setup} ${joke.delivery}`
         : joke.joke;
 
       const card = document.createElement('div');
@@ -51,13 +52,14 @@ async function saveJoke(jokeText, category, bestAudience) {
 
     if (!res.ok) throw new Error('Save failed');
     alert(`Saved to ${bestAudience}!`);
-    loadSavedJokes(audienceFilter.value);
+    loadSavedJokes(audienceFilter ? audienceFilter.value : 'All');
   } catch (err) {
     alert('Failed to save joke, check your supabase table and keys.');
   }
 }
 
 async function loadSavedJokes(audience = 'All') {
+  if (!savedContainer) return;
   savedContainer.innerHTML = '<p class="muted">Saved jokes loading...</p>';
   try {
     const res = await fetch(`/api/saved-jokes?audience=${encodeURIComponent(audience)}`);
@@ -92,8 +94,9 @@ document.querySelectorAll('.controls button').forEach((btn) => {
   });
 });
 
-audienceFilter.addEventListener('change', () => {
-  loadSavedJokes(audienceFilter.value);
-});
-
-loadSavedJokes();
+if (audienceFilter) {
+  audienceFilter.addEventListener('change', () => {
+    loadSavedJokes(audienceFilter.value);
+  });
+  loadSavedJokes();
+}
