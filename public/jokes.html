@@ -17,23 +17,38 @@
   </header>
 
   <main>
+    <!-- Fetch Jokes from JokeAPI -->
     <section class="card">
       <h2>Browse Jokes by Audience</h2>
-      <p class="muted">Click an audience below to load safe-mode jokes. Single click a card for details or click Save to store it in your vault.</p>
-      <div class="controls">
-        <button data-category="Pun" data-audience="Teachers">Teachers</button>
-        <button data-category="Misc" data-audience="Party Hosts">Party Hosts</button>
-        <button data-category="Programming" data-audience="Team Leaders">Team Leaders</button>
-        <button data-category="Christmas" data-audience="Daycare Workers">Daycare Workers</button>
+      <p class="muted">Pick a category below to load safe mode jokes. Click any card to flip it and reveal the punchline.</p>
+      <div class="category-grid">
+        <div class="cat-option">
+          <button class="cat-btn cat-teachers" data-category="Pun" data-audience="Teachers">Teachers (Pun)</button>
+          <p class="cat-desc">Clean wordplay and clever puns that work well in classrooms.</p>
+        </div>
+        <div class="cat-option">
+          <button class="cat-btn cat-party" data-category="Misc" data-audience="Party Hosts">Party Hosts (Misc)</button>
+          <p class="cat-desc">General lighthearted icebreakers for mixed groups and events.</p>
+        </div>
+        <div class="cat-option">
+          <button class="cat-btn cat-leaders" data-category="Programming" data-audience="Team Leaders">Team Leaders (Programming)</button>
+          <p class="cat-desc">Work friendly tech humor for meetings and team standups.</p>
+        </div>
+        <div class="cat-option">
+          <button class="cat-btn cat-daycare" data-category="Christmas" data-audience="Daycare Workers">Daycare Workers (Christmas)</button>
+          <p class="cat-desc">Simple, silly seasonal jokes safe for younger kids.</p>
+        </div>
       </div>
+
       <div id="jokes-container" class="grid">
         <p class="muted">Click an audience button above to load jokes.</p>
       </div>
     </section>
 
+    <!-- Saved Vault from Supabase -->
     <section class="card">
       <div class="vault-header">
-        <h2>My Saved Jokes Vault</h2>
+        <h2>My Saved Vault</h2>
         <select id="audience-filter">
           <option value="All">All Audiences</option>
           <option value="Teachers">Teachers</option>
