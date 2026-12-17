@@ -1,6 +1,56 @@
 const jokesContainer = document.getElementById('jokes-container');
 const savedContainer = document.getElementById('saved-jokes-container');
 const audienceFilter = document.getElementById('audience-filter');
+const upvotesChartCanvas = document.getElementById('upvotes-chart');
+
+const audienceNames = ['Teachers', 'Party Hosts', 'Team Leaders', 'Daycare Workers'];
+
+function getUpvoteCounts() {
+  const saved = localStorage.getItem('jester_upvotes');
+  if (saved) return JSON.parse(saved);
+  return {
+    'Teachers': 0,
+    'Party Hosts': 0,
+    'Team Leaders': 0,
+    'Daycare Workers': 0
+  };
+}
+
+function addUpvote(audience) {
+  const counts = getUpvoteCounts();
+  counts[audience] = (counts[audience] || 0) + 1;
+  localStorage.setItem('jester_upvotes', JSON.stringify(counts));
+}
+
+function renderUpvotesChart() {
+  if (!upvotesChartCanvas || typeof Chart === 'undefined') return;
+  const counts = getUpvoteCounts();
+
+  new Chart(upvotesChartCanvas, {
+    type: 'bar',
+    data: {
+      labels: audienceNames,
+      datasets: [{
+        label: 'Upvoted Jokes',
+        data: audienceNames.map((name) => counts[name] || 0),
+        backgroundColor: ['#FFBE0B', '#FB5607', '#3A86FF', '#FF006E'],
+        borderColor: '#8338EC',
+        borderWidth: 2,
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 }
+        }
+      }
+    }
+  });
+}
 
 async function loadJokes(category, audience) {
   if (!jokesContainer) return;
@@ -23,26 +73,21 @@ async function loadJokes(category, audience) {
       card.innerHTML = `
         <div class="flip-card-inner">
           <div class="flip-card-front">
-            <div>
-              <div class="card-badges">
-                <span class="badge">${joke.category}</span>
-                <span class="safety-badge">${safetyLabel}</span>
-              </div>
-              <p>${frontText}</p>
+            <div class="card-badges">
+              <span class="badge">${joke.category}</span>
+              <span class="safety-badge">${safetyLabel}</span>
             </div>
+            <p class="card-center-text">${frontText}</p>
             <span class="flip-hint">Click card to flip and reveal joke</span>
           </div>
           <div class="flip-card-back">
-            <div>
-              <div class="card-badges">
-                <span class="badge">${audience}</span>
-                <span class="safety-badge">${safetyLabel}</span>
-              </div>
-              <p>${backText}</p>
+            <div class="card-badges">
+              <span class="safety-badge">${safetyLabel}</span>
             </div>
+            <p class="card-center-text">${backText}</p>
             <div class="card-actions">
               <button class="upvote-btn">Upvote (<span>0</span>)</button>
-              <button class="save-btn">Save to ${audience}</button>
+              <button class="save-btn">Save Joke</button>
             </div>
           </div>
         </div>
@@ -58,28 +103,29 @@ async function loadJokes(category, audience) {
         e.stopPropagation();
         const countSpan = upvoteBtn.querySelector('span');
         countSpan.textContent = Number(countSpan.textContent) + 1;
+        addUpvote(audience);
       });
 
       card.querySelector('.save-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        saveJoke(fullText, joke.category, audience, safetyLabel);
+        saveJoke(fullText, audience, safetyLabel);
       });
 
       jokesContainer.appendChild(card);
     });
   } catch (err) {
+    console.error('Error loading jokes:', err);
     jokesContainer.innerHTML = '<p class="muted">Issue loading joke. Try again.</p>';
   }
 }
 
-async function saveJoke(jokeText, category, bestAudience, safetyLabel) {
+async function saveJoke(jokeText, bestAudience, safetyLabel) {
   try {
     const res = await fetch('/api/saved-jokes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         joke_text: jokeText,
-        category,
         best_audience: bestAudience,
         rating: safetyLabel || 'Family Friendly'
       })
@@ -117,7 +163,7 @@ async function loadSavedJokes(audience = 'All') {
       card.innerHTML = `
         <div>
           <div class="card-badges">
-            <span class="badge">${item.best_audience || item.category}</span>
+            <span class="badge">${item.best_audience || 'Saved'}</span>
             <span class="safety-badge">${item.rating || 'Safe Mode'}</span>
           </div>
           <p>${item.joke_text}</p>
@@ -130,16 +176,19 @@ async function loadSavedJokes(audience = 'All') {
   }
 }
 
-// Button listeners
-document.querySelectorAll('.audience-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    loadJokes(btn.dataset.category, btn.dataset.audience);
-  });
-});
+document.addEventListener('DOMContentLoaded', () => {
+  renderUpvotesChart();
 
-if (audienceFilter) {
-  audienceFilter.addEventListener('change', () => {
-    loadSavedJokes(audienceFilter.value);
+  document.querySelectorAll('.audience-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadJokes(btn.dataset.category, btn.dataset.audience);
+    });
   });
-  loadSavedJokes();
-}
+
+  if (audienceFilter) {
+    audienceFilter.addEventListener('change', () => {
+      loadSavedJokes(audienceFilter.value);
+    });
+    loadSavedJokes();
+  }
+});
