@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Help - The Jesters Vault</title>
+  <link rel="stylesheet" href="finalprojectcss.css" />
+</head>
+<body>
+  <header>
+    <h1>The Jester's Vault</h1>
+    <p>Find the best jokes for the right audience!</p>
+    <nav class="main-nav">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="help.html" class="active">Help</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>Getting Started</h2>
+      <p>
+        Follow these quick steps to get the most out of The Jesters Vault:
+      </p>
+      <ol class="info-list">
+        <li>
+          <strong>Pick an Audience:</strong> On the <strong>Home</strong> page, click one of the
+          audience buttons (<em>Teachers</em>, <em>Party Hosts</em>, <em>Team Leaders</em>, or
+          <em>Daycare Workers</em>) to fetch a batch of safe-mode jokes from JokeAPI.
+        </li>
+        <li>
+          <strong>Save Your Favorites:</strong> Click the green <strong>Save</strong> button on
+          any joke card to store it in your personal Supabase vault under that audience tag.
+        </li>
+        <li>
+          <strong>Filter Your Vault:</strong> Scroll down to <strong>My Saved Vault</strong> and
+          use the dropdown menu to view saved jokes for a specific audience or all audiences at once.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Audience Categories Explained</h2>
+      <p>Each button pulls from a matching safe-mode category on JokeAPI:</p>
+      <ul class="info-list">
+        <li><strong>Teachers (Pun):</strong> Clean wordplay and puns suitable for classrooms.</li>
+        <li><strong>Party Hosts (Misc):</strong> General icebreakers and lighthearted jokes for groups.</li>
+        <li><strong>Team Leaders (Programming):</strong> Tech and workplace-friendly humor for meetings.</li>
+        <li><strong>Daycare Workers (Christmas):</strong> Family-friendly and seasonal jokes for younger crowds.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Troubleshooting & FAQ</h2>
+      <ul class="info-list">
+        <li>
+          <strong>Jokes aren't loading?</strong> Give it a second and click the audience button again.
+          JokeAPI occasionally takes a moment to respond.
+        </li>
+        <li>
+          <strong>Saved jokes aren't showing up?</strong> Refresh the page after saving, and make
+          sure the <strong>My Saved Vault</strong> dropdown is set to <em>All Audiences</em> or the
+          audience you saved the joke under.
+        </li>
+        <li>
+          <strong>Are these jokes safe for work/school?</strong> Yes—every request is sent with
+          <code>safe-mode</code> enabled to filter out offensive or NSFW content.
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
