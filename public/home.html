@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>The Jesters Vault</title>
+  <link rel="stylesheet" href="finalprojectcss.css" />
+</head>
+<body>
+  <header>
+    <h1>The Jesters Vault</h1>
+    <p>Find the best jokes for the right audience!</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Find Jokes</h2>
+      <div class="controls">
+        <button data-category="Pun" data-audience="Teachers">Teachers</button>
+        <button data-category="Misc" data-audience="Party Hosts">Party Hosts</button>
+        <button data-category="Programming" data-audience="Team Leaders">Team Leaders</button>
+        <button data-category="Christmas" data-audience="Daycare Workers">Daycare Workers</button>
+      </div>
+      <div id="jokes-container" class="grid">
+        <p class="muted">Click an audience above to load jokes cattered to them.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="vault-header">
+        <h2>My Saved Vault</h2>
+        <select id="audience-filter">
+          <option value="All">All Audiences</option>
+          <option value="Teachers">Teachers</option>
+          <option value="Party Hosts">Party Hosts</option>
+          <option value="Team Leaders">Team Leaders</option>
+          <option value="Daycare Workers">Daycare Workers</option>
+        </select>
+      </div>
+      <div id="saved-jokes-container" class="grid">
+        <p class="muted">Saved jokes loading...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="finalprojectjs.js"></script>
+</body>
+</html>
