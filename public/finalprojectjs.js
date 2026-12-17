@@ -4,6 +4,7 @@ const audienceFilter = document.getElementById('audience-filter');
 const upvotesChartCanvas = document.getElementById('upvotes-chart');
 
 const audienceNames = ['Teachers', 'Party Hosts', 'Team Leaders', 'Daycare Workers'];
+const safetyLevels = ['Safe', 'Review Needed', 'NSFW / Flagged'];
 
 function getUpvoteCounts() {
   const saved = localStorage.getItem('jester_upvotes');
@@ -52,6 +53,10 @@ function renderUpvotesChart() {
   });
 }
 
+function getSafetyClass(label) {
+  return label === 'Safe' ? 'safety-badge' : 'safety-badge flagged-badge';
+}
+
 async function loadJokes(category, audience) {
   if (!jokesContainer) return;
   jokesContainer.innerHTML = '<p class="muted">Jokes incoming...</p>';
@@ -66,7 +71,16 @@ async function loadJokes(category, audience) {
       const frontText = isTwoPart ? joke.setup : 'Click to reveal this joke';
       const backText = isTwoPart ? joke.delivery : joke.joke;
       const fullText = isTwoPart ? `${joke.setup} ${joke.delivery}` : joke.joke;
-      const safetyLabel = joke.safe === false ? 'Review Needed' : 'Safe Mode';
+
+      const activeFlags = joke.flags
+        ? Object.keys(joke.flags).filter((key) => joke.flags[key])
+        : [];
+      let currentSafety = joke.safe
+        ? 'Safe'
+        : activeFlags.length > 0
+          ? `Flagged: ${activeFlags.join(', ')}`
+          : 'NSFW / Flagged';
+      let currentClass = getSafetyClass(currentSafety);
 
       const card = document.createElement('div');
       card.className = 'flip-card';
@@ -75,14 +89,14 @@ async function loadJokes(category, audience) {
           <div class="flip-card-front">
             <div class="card-badges">
               <span class="badge">${joke.category}</span>
-              <span class="safety-badge">${safetyLabel}</span>
+              <button type="button" class="${currentClass} safety-toggle" title="Click to change safety level">${currentSafety}</button>
             </div>
             <p class="card-center-text">${frontText}</p>
             <span class="flip-hint">Click card to flip and reveal joke</span>
           </div>
           <div class="flip-card-back">
             <div class="card-badges">
-              <span class="safety-badge">${safetyLabel}</span>
+              <button type="button" class="${currentClass} safety-toggle" title="Click to change safety level">${currentSafety}</button>
             </div>
             <p class="card-center-text">${backText}</p>
             <div class="card-actions">
@@ -98,6 +112,22 @@ async function loadJokes(category, audience) {
         card.classList.toggle('flipped');
       });
 
+      const safetyButtons = card.querySelectorAll('.safety-toggle');
+      safetyButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const currentIndex = safetyLevels.indexOf(currentSafety);
+          const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % safetyLevels.length;
+          currentSafety = safetyLevels[nextIndex];
+          currentClass = getSafetyClass(currentSafety);
+
+          safetyButtons.forEach((b) => {
+            b.textContent = currentSafety;
+            b.className = `${currentClass} safety-toggle`;
+          });
+        });
+      });
+
       const upvoteBtn = card.querySelector('.upvote-btn');
       upvoteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -108,7 +138,7 @@ async function loadJokes(category, audience) {
 
       card.querySelector('.save-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        saveJoke(fullText, audience, safetyLabel);
+        saveJoke(fullText, audience, currentSafety);
       });
 
       jokesContainer.appendChild(card);
@@ -127,7 +157,7 @@ async function saveJoke(jokeText, bestAudience, safetyLabel) {
       body: JSON.stringify({
         joke_text: jokeText,
         best_audience: bestAudience,
-        rating: safetyLabel || 'Family Friendly'
+        rating: safetyLabel || 'Safe'
       })
     });
 
@@ -158,13 +188,15 @@ async function loadSavedJokes(audience = 'All') {
 
     savedContainer.innerHTML = '';
     jokes.forEach((item) => {
+      const label = item.rating || 'Safe';
+      const badgeClass = getSafetyClass(label);
       const card = document.createElement('div');
       card.className = 'joke-card';
       card.innerHTML = `
         <div>
           <div class="card-badges">
             <span class="badge">${item.best_audience || 'Saved'}</span>
-            <span class="safety-badge">${item.rating || 'Safe Mode'}</span>
+            <span class="${badgeClass}">${label}</span>
           </div>
           <p>${item.joke_text}</p>
         </div>
