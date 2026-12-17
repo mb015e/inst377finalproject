@@ -4,7 +4,7 @@ const audienceFilter = document.getElementById('audience-filter');
 const upvotesChartCanvas = document.getElementById('upvotes-chart');
 
 const audienceNames = ['Teachers', 'Party Hosts', 'Team Leaders', 'Daycare Workers'];
-const safetyLevels = ['Safe', 'Review Needed', 'NSFW / Flagged'];
+const safetyLevels = ['Safe', 'Kinda-Safe', 'Not-Safe'];
 
 function getUpvoteCounts() {
   const saved = localStorage.getItem('jester_upvotes');
@@ -54,7 +54,9 @@ function renderUpvotesChart() {
 }
 
 function getSafetyClass(label) {
-  return label === 'Safe' ? 'safety-badge' : 'safety-badge flagged-badge';
+  if (label === 'Safe') return 'safety-badge';
+  if (label === 'Kinda-Safe') return 'safety-badge kinda-safe-badge';
+  return 'safety-badge flagged-badge';
 }
 
 async function loadJokes(category, audience) {
@@ -72,14 +74,7 @@ async function loadJokes(category, audience) {
       const backText = isTwoPart ? joke.delivery : joke.joke;
       const fullText = isTwoPart ? `${joke.setup} ${joke.delivery}` : joke.joke;
 
-      const activeFlags = joke.flags
-        ? Object.keys(joke.flags).filter((key) => joke.flags[key])
-        : [];
-      let currentSafety = joke.safe
-        ? 'Safe'
-        : activeFlags.length > 0
-          ? `Flagged: ${activeFlags.join(', ')}`
-          : 'NSFW / Flagged';
+      let currentSafety = joke.safe ? 'Safe' : 'Not-Safe';
       let currentClass = getSafetyClass(currentSafety);
 
       const card = document.createElement('div');
