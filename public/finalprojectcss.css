@@ -26,6 +26,28 @@ header p {
   margin-top: 0.4rem;
 }
 
+.main-nav {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
 main {
   max-width: 1000px;
   margin: 0 auto;
@@ -78,6 +100,8 @@ button:hover {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 select {
@@ -110,6 +134,12 @@ select {
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   margin-bottom: 0.5rem;
+}
+
+.info-list {
+  margin-top: 0.75rem;
+  padding-left: 1.5rem;
+  line-height: 1.8;
 }
 
 .muted {
