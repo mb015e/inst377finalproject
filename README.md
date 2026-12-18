@@ -39,7 +39,7 @@ SUPABASE_KEY=your_supabase_publishable_key
 ```bash
 npm start
 ```
-* Once running, open http://localhost:3000 in your browser.
+* Once running, open vercel link in your browser.
 * For production, the site is deployed on Vercel using vercel.json to route requests through index.js.
 
 ## Running Tests
@@ -49,7 +49,7 @@ npm start
 
 ## Server API Endpoints
 - GET /: Serves the main landing page (public/home.html).
-- GET /api/jokes: Fetches up to 9 jokes from JokeAPI for the requested category (Pun, Misc, Programming, Christmas, or Any).
+- GET /api/jokes: Fetches jokes from JokeAPI for the requested category (Pun, Misc, Programming, Christmas, or Any).
 - GET /api/saved-jokes: Retrieves saved jokes from the Supabase saved_jokes table, optionally filtered by best_audience.
 - POST /api/saved-jokes: Saves a new joke (joke_text, best_audience, rating) to the Supabase saved_jokes table and returns status 201.
 
